@@ -49,80 +49,80 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FrmAnaSayfa.cs">
+    <Compile Include=".cs pages\FrmAnaSayfa.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmAnaSayfa.Designer.cs">
+    <Compile Include=".cs pages\FrmAnaSayfa.Designer.cs">
       <DependentUpon>FrmAnaSayfa.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmIzin.cs">
+    <Compile Include=".cs pages\FrmIzin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmIzin.Designer.cs">
+    <Compile Include=".cs pages\FrmIzin.Designer.cs">
       <DependentUpon>FrmIzin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmKadro.cs">
+    <Compile Include=".cs pages\FrmKadro.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmKadro.Designer.cs">
+    <Compile Include=".cs pages\FrmKadro.Designer.cs">
       <DependentUpon>FrmKadro.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmLogin.cs">
+    <Compile Include=".cs pages\FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmLogin.Designer.cs">
+    <Compile Include=".cs pages\FrmLogin.Designer.cs">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmMuhasebe.cs">
+    <Compile Include=".cs pages\FrmMuhasebe.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmMuhasebe.Designer.cs">
+    <Compile Include=".cs pages\FrmMuhasebe.Designer.cs">
       <DependentUpon>FrmMuhasebe.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmOzluk.cs">
+    <Compile Include=".cs pages\FrmOzluk.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmOzluk.Designer.cs">
+    <Compile Include=".cs pages\FrmOzluk.Designer.cs">
       <DependentUpon>FrmOzluk.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmPersonel.cs">
+    <Compile Include=".cs pages\FrmPersonel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmPersonel.Designer.cs">
+    <Compile Include=".cs pages\FrmPersonel.Designer.cs">
       <DependentUpon>FrmPersonel.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmVardiya.cs">
+    <Compile Include=".cs pages\FrmVardiya.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmVardiya.Designer.cs">
+    <Compile Include=".cs pages\FrmVardiya.Designer.cs">
       <DependentUpon>FrmVardiya.cs</DependentUpon>
     </Compile>
-    <Compile Include="Program.cs" />
+    <Compile Include="Class\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SqlBaglanti.cs" />
-    <Compile Include="ThemeManager.cs" />
-    <EmbeddedResource Include="FrmAnaSayfa.resx">
+    <Compile Include="Class\SqlBaglanti.cs" />
+    <Compile Include="Class\ThemeManager.cs" />
+    <EmbeddedResource Include=".cs pages\FrmAnaSayfa.resx">
       <DependentUpon>FrmAnaSayfa.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmIzin.resx">
+    <EmbeddedResource Include=".cs pages\FrmIzin.resx">
       <DependentUpon>FrmIzin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmKadro.resx">
+    <EmbeddedResource Include=".cs pages\FrmKadro.resx">
       <DependentUpon>FrmKadro.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmLogin.resx">
+    <EmbeddedResource Include=".cs pages\FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmMuhasebe.resx">
+    <EmbeddedResource Include=".cs pages\FrmMuhasebe.resx">
       <DependentUpon>FrmMuhasebe.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmOzluk.resx">
+    <EmbeddedResource Include=".cs pages\FrmOzluk.resx">
       <DependentUpon>FrmOzluk.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmPersonel.resx">
+    <EmbeddedResource Include=".cs pages\FrmPersonel.resx">
       <DependentUpon>FrmPersonel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmVardiya.resx">
+    <EmbeddedResource Include=".cs pages\FrmVardiya.resx">
       <DependentUpon>FrmVardiya.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -133,6 +133,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -147,6 +148,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\kurumsal_arka_plan.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
