@@ -50,49 +50,56 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(12, 191);
+            this.dataGridView1.Location = new System.Drawing.Point(16, 235);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(660, 247);
+            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridView1.Size = new System.Drawing.Size(880, 304);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
             // txtOzlukId
             // 
-            this.txtOzlukId.Location = new System.Drawing.Point(16, 29);
+            this.txtOzlukId.Location = new System.Drawing.Point(21, 36);
+            this.txtOzlukId.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtOzlukId.Name = "txtOzlukId";
-            this.txtOzlukId.Size = new System.Drawing.Size(128, 20);
+            this.txtOzlukId.Size = new System.Drawing.Size(169, 22);
             this.txtOzlukId.TabIndex = 1;
             this.txtOzlukId.Visible = false;
             // 
             // cmbPersonel
             // 
             this.cmbPersonel.FormattingEnabled = true;
-            this.cmbPersonel.Location = new System.Drawing.Point(428, 68);
+            this.cmbPersonel.Location = new System.Drawing.Point(571, 84);
+            this.cmbPersonel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cmbPersonel.Name = "cmbPersonel";
-            this.cmbPersonel.Size = new System.Drawing.Size(200, 21);
+            this.cmbPersonel.Size = new System.Drawing.Size(265, 24);
             this.cmbPersonel.TabIndex = 2;
             // 
             // cmbKadro
             // 
             this.cmbKadro.FormattingEnabled = true;
-            this.cmbKadro.Location = new System.Drawing.Point(634, 67);
+            this.cmbKadro.Location = new System.Drawing.Point(845, 82);
+            this.cmbKadro.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cmbKadro.Name = "cmbKadro";
-            this.cmbKadro.Size = new System.Drawing.Size(200, 21);
+            this.cmbKadro.Size = new System.Drawing.Size(265, 24);
             this.cmbKadro.TabIndex = 3;
             // 
             // dtpBaslama
             // 
-            this.dtpBaslama.Location = new System.Drawing.Point(16, 68);
+            this.dtpBaslama.Location = new System.Drawing.Point(21, 84);
+            this.dtpBaslama.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpBaslama.Name = "dtpBaslama";
-            this.dtpBaslama.Size = new System.Drawing.Size(200, 20);
+            this.dtpBaslama.Size = new System.Drawing.Size(265, 22);
             this.dtpBaslama.TabIndex = 4;
             // 
             // btnListele
             // 
-            this.btnListele.Location = new System.Drawing.Point(675, 217);
+            this.btnListele.Location = new System.Drawing.Point(900, 267);
+            this.btnListele.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnListele.Name = "btnListele";
-            this.btnListele.Size = new System.Drawing.Size(75, 23);
+            this.btnListele.Size = new System.Drawing.Size(100, 28);
             this.btnListele.TabIndex = 5;
             this.btnListele.Text = "Listele";
             this.btnListele.UseVisualStyleBackColor = true;
@@ -100,9 +107,10 @@
             // 
             // btnEkle
             // 
-            this.btnEkle.Location = new System.Drawing.Point(756, 217);
+            this.btnEkle.Location = new System.Drawing.Point(1008, 267);
+            this.btnEkle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnEkle.Name = "btnEkle";
-            this.btnEkle.Size = new System.Drawing.Size(75, 23);
+            this.btnEkle.Size = new System.Drawing.Size(100, 28);
             this.btnEkle.TabIndex = 6;
             this.btnEkle.Text = "Ekle";
             this.btnEkle.UseVisualStyleBackColor = true;
@@ -110,9 +118,10 @@
             // 
             // btnSil
             // 
-            this.btnSil.Location = new System.Drawing.Point(678, 246);
+            this.btnSil.Location = new System.Drawing.Point(904, 303);
+            this.btnSil.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnSil.Name = "btnSil";
-            this.btnSil.Size = new System.Drawing.Size(75, 23);
+            this.btnSil.Size = new System.Drawing.Size(100, 28);
             this.btnSil.TabIndex = 7;
             this.btnSil.Text = "Sil";
             this.btnSil.UseVisualStyleBackColor = true;
@@ -120,9 +129,10 @@
             // 
             // btnGuncelle
             // 
-            this.btnGuncelle.Location = new System.Drawing.Point(759, 246);
+            this.btnGuncelle.Location = new System.Drawing.Point(1012, 303);
+            this.btnGuncelle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnGuncelle.Name = "btnGuncelle";
-            this.btnGuncelle.Size = new System.Drawing.Size(75, 23);
+            this.btnGuncelle.Size = new System.Drawing.Size(100, 28);
             this.btnGuncelle.TabIndex = 8;
             this.btnGuncelle.Text = "Güncelle";
             this.btnGuncelle.UseVisualStyleBackColor = true;
@@ -130,70 +140,77 @@
             // 
             // dtpBitis
             // 
-            this.dtpBitis.Location = new System.Drawing.Point(222, 68);
+            this.dtpBitis.Location = new System.Drawing.Point(296, 84);
+            this.dtpBitis.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpBitis.Name = "dtpBitis";
             this.dtpBitis.ShowCheckBox = true;
-            this.dtpBitis.Size = new System.Drawing.Size(200, 20);
+            this.dtpBitis.Size = new System.Drawing.Size(265, 22);
             this.dtpBitis.TabIndex = 10;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(13, 52);
+            this.label2.Location = new System.Drawing.Point(17, 64);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(88, 13);
+            this.label2.Size = new System.Drawing.Size(112, 16);
             this.label2.TabIndex = 11;
             this.label2.Text = "Başalangıç Tarihi";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(219, 52);
+            this.label3.Location = new System.Drawing.Point(292, 64);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(55, 13);
+            this.label3.Size = new System.Drawing.Size(69, 16);
             this.label3.TabIndex = 12;
             this.label3.Text = "Bitiş Tarihi";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(425, 52);
+            this.label4.Location = new System.Drawing.Point(567, 64);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(89, 13);
+            this.label4.Size = new System.Drawing.Size(114, 16);
             this.label4.TabIndex = 13;
             this.label4.Text = "Personel Tablosu";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(631, 51);
+            this.label5.Location = new System.Drawing.Point(841, 63);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(76, 13);
+            this.label5.Size = new System.Drawing.Size(96, 16);
             this.label5.TabIndex = 14;
             this.label5.Text = "Kadro Tablosu";
             // 
             // txtArama
             // 
-            this.txtArama.Location = new System.Drawing.Point(678, 191);
+            this.txtArama.Location = new System.Drawing.Point(904, 235);
+            this.txtArama.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtArama.Name = "txtArama";
-            this.txtArama.Size = new System.Drawing.Size(200, 20);
+            this.txtArama.Size = new System.Drawing.Size(265, 22);
             this.txtArama.TabIndex = 15;
             this.txtArama.TextChanged += new System.EventHandler(this.txtArama_TextChanged);
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(675, 175);
+            this.label6.Location = new System.Drawing.Point(900, 215);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(67, 13);
+            this.label6.Size = new System.Drawing.Size(85, 16);
             this.label6.TabIndex = 16;
             this.label6.Text = "Personel Ara";
             // 
             // FrmOzluk
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(881, 450);
+            this.ClientSize = new System.Drawing.Size(1175, 554);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.txtArama);
             this.Controls.Add(this.label5);
@@ -210,6 +227,7 @@
             this.Controls.Add(this.cmbPersonel);
             this.Controls.Add(this.txtOzlukId);
             this.Controls.Add(this.dataGridView1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "FrmOzluk";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmOzluk";
