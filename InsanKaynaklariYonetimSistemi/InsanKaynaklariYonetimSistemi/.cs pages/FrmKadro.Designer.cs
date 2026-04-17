@@ -43,9 +43,12 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(16, 53);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -56,7 +59,7 @@
             // txtUnvanAd
             // 
             this.txtUnvanAd.Location = new System.Drawing.Point(671, 117);
-            this.txtUnvanAd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtUnvanAd.Margin = new System.Windows.Forms.Padding(4);
             this.txtUnvanAd.Name = "txtUnvanAd";
             this.txtUnvanAd.Size = new System.Drawing.Size(295, 22);
             this.txtUnvanAd.TabIndex = 2;
@@ -64,7 +67,7 @@
             // txtBirimAd
             // 
             this.txtBirimAd.Location = new System.Drawing.Point(671, 85);
-            this.txtBirimAd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtBirimAd.Margin = new System.Windows.Forms.Padding(4);
             this.txtBirimAd.Name = "txtBirimAd";
             this.txtBirimAd.Size = new System.Drawing.Size(295, 22);
             this.txtBirimAd.TabIndex = 3;
@@ -72,7 +75,7 @@
             // txtKadroId
             // 
             this.txtKadroId.Location = new System.Drawing.Point(671, 48);
-            this.txtKadroId.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtKadroId.Margin = new System.Windows.Forms.Padding(4);
             this.txtKadroId.Name = "txtKadroId";
             this.txtKadroId.Size = new System.Drawing.Size(295, 22);
             this.txtKadroId.TabIndex = 4;
@@ -101,7 +104,7 @@
             // btnListele
             // 
             this.btnListele.Location = new System.Drawing.Point(16, 17);
-            this.btnListele.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnListele.Margin = new System.Windows.Forms.Padding(4);
             this.btnListele.Name = "btnListele";
             this.btnListele.Size = new System.Drawing.Size(100, 28);
             this.btnListele.TabIndex = 8;
@@ -112,7 +115,7 @@
             // btnEkle
             // 
             this.btnEkle.Location = new System.Drawing.Point(124, 17);
-            this.btnEkle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnEkle.Margin = new System.Windows.Forms.Padding(4);
             this.btnEkle.Name = "btnEkle";
             this.btnEkle.Size = new System.Drawing.Size(100, 28);
             this.btnEkle.TabIndex = 9;
@@ -123,7 +126,7 @@
             // btnGuncelle
             // 
             this.btnGuncelle.Location = new System.Drawing.Point(232, 17);
-            this.btnGuncelle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGuncelle.Margin = new System.Windows.Forms.Padding(4);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.Size = new System.Drawing.Size(100, 28);
             this.btnGuncelle.TabIndex = 10;
@@ -134,7 +137,7 @@
             // btnSil
             // 
             this.btnSil.Location = new System.Drawing.Point(340, 17);
-            this.btnSil.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSil.Margin = new System.Windows.Forms.Padding(4);
             this.btnSil.Name = "btnSil";
             this.btnSil.Size = new System.Drawing.Size(100, 28);
             this.btnSil.TabIndex = 11;
@@ -157,7 +160,7 @@
             this.Controls.Add(this.txtBirimAd);
             this.Controls.Add(this.txtUnvanAd);
             this.Controls.Add(this.dataGridView1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FrmKadro";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmKadro";

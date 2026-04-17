@@ -125,9 +125,9 @@ namespace InsanKaynaklariYonetimSistemi
                 return;
             }
             // PersonelId'yi de manuel girdiğimizi varsayarak parametreleri ile gönderiyoruz.
-            SqlCommand komut = new SqlCommand("INSERT INTO personel (PersonelId, Ad, Soyad, TcNo, DogumTarihi, Eposta, Telefon) VALUES (@p1, @p2, @p3, @p4, @p5, @p6, @p7)", bgl.Baglanti());
+            SqlCommand komut = new SqlCommand("INSERT INTO personel (Ad, Soyad, TcNo, DogumTarihi, Eposta, Telefon) VALUES (@p2, @p3, @p4, @p5, @p6, @p7)", bgl.Baglanti());
 
-            komut.Parameters.AddWithValue("@p1", txtPersonelId.Text);
+            //komut.Parameters.AddWithValue("@p1", txtPersonelId.Text);
             komut.Parameters.AddWithValue("@p2", txtAd.Text);
             komut.Parameters.AddWithValue("@p3", txtSoyad.Text);
             komut.Parameters.AddWithValue("@p4", txtTcNo.Text);

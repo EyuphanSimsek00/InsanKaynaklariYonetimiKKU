@@ -58,7 +58,7 @@
             // txtMuhasebeId
             // 
             this.txtMuhasebeId.Location = new System.Drawing.Point(124, 33);
-            this.txtMuhasebeId.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtMuhasebeId.Margin = new System.Windows.Forms.Padding(4);
             this.txtMuhasebeId.Name = "txtMuhasebeId";
             this.txtMuhasebeId.Size = new System.Drawing.Size(228, 22);
             this.txtMuhasebeId.TabIndex = 0;
@@ -68,7 +68,7 @@
             // 
             this.cmbPersonel.FormattingEnabled = true;
             this.cmbPersonel.Location = new System.Drawing.Point(571, 295);
-            this.cmbPersonel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cmbPersonel.Margin = new System.Windows.Forms.Padding(4);
             this.cmbPersonel.Name = "cmbPersonel";
             this.cmbPersonel.Size = new System.Drawing.Size(183, 24);
             this.cmbPersonel.TabIndex = 1;
@@ -86,7 +86,7 @@
             // txtNetMaas
             // 
             this.txtNetMaas.Location = new System.Drawing.Point(127, 228);
-            this.txtNetMaas.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtNetMaas.Margin = new System.Windows.Forms.Padding(4);
             this.txtNetMaas.Name = "txtNetMaas";
             this.txtNetMaas.ReadOnly = true;
             this.txtNetMaas.Size = new System.Drawing.Size(228, 22);
@@ -95,7 +95,7 @@
             // txtKesinti
             // 
             this.txtKesinti.Location = new System.Drawing.Point(127, 164);
-            this.txtKesinti.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtKesinti.Margin = new System.Windows.Forms.Padding(4);
             this.txtKesinti.Name = "txtKesinti";
             this.txtKesinti.Size = new System.Drawing.Size(228, 22);
             this.txtKesinti.TabIndex = 5;
@@ -104,7 +104,7 @@
             // txtEkOdeme
             // 
             this.txtEkOdeme.Location = new System.Drawing.Point(129, 196);
-            this.txtEkOdeme.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtEkOdeme.Margin = new System.Windows.Forms.Padding(4);
             this.txtEkOdeme.Name = "txtEkOdeme";
             this.txtEkOdeme.Size = new System.Drawing.Size(228, 22);
             this.txtEkOdeme.TabIndex = 6;
@@ -113,7 +113,7 @@
             // txtBrutMaas
             // 
             this.txtBrutMaas.Location = new System.Drawing.Point(127, 132);
-            this.txtBrutMaas.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtBrutMaas.Margin = new System.Windows.Forms.Padding(4);
             this.txtBrutMaas.Name = "txtBrutMaas";
             this.txtBrutMaas.Size = new System.Drawing.Size(228, 22);
             this.txtBrutMaas.TabIndex = 7;
@@ -122,7 +122,7 @@
             // txtArama
             // 
             this.txtArama.Location = new System.Drawing.Point(127, 292);
-            this.txtArama.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtArama.Margin = new System.Windows.Forms.Padding(4);
             this.txtArama.Name = "txtArama";
             this.txtArama.Size = new System.Drawing.Size(228, 22);
             this.txtArama.TabIndex = 8;
@@ -131,20 +131,23 @@
             // dtpOdemeTarih
             // 
             this.dtpOdemeTarih.Location = new System.Drawing.Point(129, 260);
-            this.dtpOdemeTarih.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpOdemeTarih.Margin = new System.Windows.Forms.Padding(4);
             this.dtpOdemeTarih.Name = "dtpOdemeTarih";
             this.dtpOdemeTarih.Size = new System.Drawing.Size(228, 22);
             this.dtpOdemeTarih.TabIndex = 10;
             // 
             // dataGridView1
             // 
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(367, 33);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(1023, 244);
+            this.dataGridView1.Size = new System.Drawing.Size(1023, 456);
             this.dataGridView1.TabIndex = 11;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
@@ -192,7 +195,7 @@
             // 
             this.cmbDonemAy.FormattingEnabled = true;
             this.cmbDonemAy.Location = new System.Drawing.Point(127, 65);
-            this.cmbDonemAy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cmbDonemAy.Margin = new System.Windows.Forms.Padding(4);
             this.cmbDonemAy.Name = "cmbDonemAy";
             this.cmbDonemAy.Size = new System.Drawing.Size(228, 24);
             this.cmbDonemAy.TabIndex = 16;
@@ -201,7 +204,7 @@
             // 
             this.cmbDonemYil.FormattingEnabled = true;
             this.cmbDonemYil.Location = new System.Drawing.Point(129, 98);
-            this.cmbDonemYil.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cmbDonemYil.Margin = new System.Windows.Forms.Padding(4);
             this.cmbDonemYil.Name = "cmbDonemYil";
             this.cmbDonemYil.Size = new System.Drawing.Size(228, 24);
             this.cmbDonemYil.TabIndex = 17;
@@ -238,8 +241,8 @@
             // 
             // btnListele
             // 
-            this.btnListele.Location = new System.Drawing.Point(871, 293);
-            this.btnListele.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnListele.Location = new System.Drawing.Point(190, 346);
+            this.btnListele.Margin = new System.Windows.Forms.Padding(4);
             this.btnListele.Name = "btnListele";
             this.btnListele.Size = new System.Drawing.Size(100, 28);
             this.btnListele.TabIndex = 21;
@@ -249,8 +252,8 @@
             // 
             // btnEkle
             // 
-            this.btnEkle.Location = new System.Drawing.Point(868, 329);
-            this.btnEkle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnEkle.Location = new System.Drawing.Point(190, 382);
+            this.btnEkle.Margin = new System.Windows.Forms.Padding(4);
             this.btnEkle.Name = "btnEkle";
             this.btnEkle.Size = new System.Drawing.Size(100, 28);
             this.btnEkle.TabIndex = 22;
@@ -260,8 +263,8 @@
             // 
             // btnSil
             // 
-            this.btnSil.Location = new System.Drawing.Point(763, 293);
-            this.btnSil.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSil.Location = new System.Drawing.Point(82, 346);
+            this.btnSil.Margin = new System.Windows.Forms.Padding(4);
             this.btnSil.Name = "btnSil";
             this.btnSil.Size = new System.Drawing.Size(100, 28);
             this.btnSil.TabIndex = 23;
@@ -271,8 +274,8 @@
             // 
             // btnGuncelle
             // 
-            this.btnGuncelle.Location = new System.Drawing.Point(760, 329);
-            this.btnGuncelle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGuncelle.Location = new System.Drawing.Point(82, 382);
+            this.btnGuncelle.Margin = new System.Windows.Forms.Padding(4);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.Size = new System.Drawing.Size(100, 28);
             this.btnGuncelle.TabIndex = 24;
@@ -294,7 +297,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1421, 395);
+            this.ClientSize = new System.Drawing.Size(1421, 607);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.btnGuncelle);
             this.Controls.Add(this.btnSil);

@@ -50,62 +50,62 @@
             this.muhasebeİşlemleriToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(687, 24);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
+            this.menuStrip1.Size = new System.Drawing.Size(1729, 28);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
             // personelToolStripMenuItem
             // 
             this.personelToolStripMenuItem.Name = "personelToolStripMenuItem";
-            this.personelToolStripMenuItem.Size = new System.Drawing.Size(114, 20);
+            this.personelToolStripMenuItem.Size = new System.Drawing.Size(142, 24);
             this.personelToolStripMenuItem.Text = " Personel İşlemleri";
             this.personelToolStripMenuItem.Click += new System.EventHandler(this.personelToolStripMenuItem_Click);
             // 
             // kadraoİşlemleriToolStripMenuItem
             // 
             this.kadraoİşlemleriToolStripMenuItem.Name = "kadraoİşlemleriToolStripMenuItem";
-            this.kadraoİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(97, 20);
+            this.kadraoİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(123, 24);
             this.kadraoİşlemleriToolStripMenuItem.Text = "Kadro İşlemleri";
             this.kadraoİşlemleriToolStripMenuItem.Click += new System.EventHandler(this.kadraoİşlemleriToolStripMenuItem_Click);
             // 
             // özlükİşlemleriToolStripMenuItem
             // 
             this.özlükİşlemleriToolStripMenuItem.Name = "özlükİşlemleriToolStripMenuItem";
-            this.özlükİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(96, 20);
+            this.özlükİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(120, 24);
             this.özlükİşlemleriToolStripMenuItem.Text = "Özlük İşlemleri";
             this.özlükİşlemleriToolStripMenuItem.Click += new System.EventHandler(this.özlükİşlemleriToolStripMenuItem_Click);
             // 
             // izinİşlemleriToolStripMenuItem
             // 
             this.izinİşlemleriToolStripMenuItem.Name = "izinİşlemleriToolStripMenuItem";
-            this.izinİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(84, 20);
+            this.izinİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(106, 24);
             this.izinİşlemleriToolStripMenuItem.Text = "İzin İşlemleri";
             this.izinİşlemleriToolStripMenuItem.Click += new System.EventHandler(this.izinİşlemleriToolStripMenuItem_Click);
             // 
             // vardiyaİşlemleriToolStripMenuItem
             // 
             this.vardiyaİşlemleriToolStripMenuItem.Name = "vardiyaİşlemleriToolStripMenuItem";
-            this.vardiyaİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(104, 20);
+            this.vardiyaİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(132, 24);
             this.vardiyaİşlemleriToolStripMenuItem.Text = "Vardiya İşlemleri";
             this.vardiyaİşlemleriToolStripMenuItem.Click += new System.EventHandler(this.vardiyaİşlemleriToolStripMenuItem_Click);
             // 
             // muhasebeİşlemleriToolStripMenuItem
             // 
             this.muhasebeİşlemleriToolStripMenuItem.Name = "muhasebeİşlemleriToolStripMenuItem";
-            this.muhasebeİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(121, 20);
+            this.muhasebeİşlemleriToolStripMenuItem.Size = new System.Drawing.Size(151, 24);
             this.muhasebeİşlemleriToolStripMenuItem.Text = "Muhasebe İşlemleri";
             this.muhasebeİşlemleriToolStripMenuItem.Click += new System.EventHandler(this.muhasebeİşlemleriToolStripMenuItem_Click);
             // 
             // FrmAnaSayfa
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(687, 366);
+            this.ClientSize = new System.Drawing.Size(1729, 654);
             this.Controls.Add(this.menuStrip1);
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "FrmAnaSayfa";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmAnaSayfa";
