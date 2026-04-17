@@ -21,7 +21,7 @@ namespace InsanKaynaklariYonetimSistemi
 
         SqlBaglanti bgl = new SqlBaglanti();
 
-        // 1. İZİNLERİ LİSTELEME (INNER JOIN İLE PERSONEL ADINI ÇEKİYORUZ)
+        // 1. İZİNLERİ LİSTELEME 
         private void IzinListele()
         {
             DataTable dt = new DataTable();
@@ -42,26 +42,23 @@ namespace InsanKaynaklariYonetimSistemi
 
             if (gunSayisi < 0)
             {
-                // Zaman yolculuğu yapılmışsa (Bitiş, Başlangıçtan önceyse)
+                // Bitiş, Başlangıçtan önceyse
                 MessageBox.Show("Hata: İzin bitiş tarihi, başlangıç tarihinden önce olamaz!", "Mantık Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 txtIzinSayisi.Text = "0";
-                // Bitiş tarihini otomatik olarak başlangıç tarihiyle eşitleyip hatayı sıfırla
                 dtpBitisTarihi.Value = dtpBaslangicTarihi.Value;
             }
             else
             {
                 // Her şey normalse, aradaki farkı kutuya yazdır
-                // Not: Şirket politikasına göre "+1" eklenebilir (Örn: Aynı gün dönüyorsa 1 gün sayılması için)
                 txtIzinSayisi.Text = gunSayisi.ToString();
             }
         }
 
-        // DİKKAT: Başına 'public' yazıyoruz ki diğer formlar bu metoda ulaşabilsin
         public void EkraniTazele()
         {
-            PersonelGetir(); // ComboBox'ı SQL'den tekrar güncel haliyle çeker
-                             // Sizdeki listeleme metodunun adı neyse onu yazın (Örn: IzinListele veya Listele vs.)
-            IzinListele();   // Tabloyu (DataGridView) güncel haliyle tekrar çeker
+            PersonelGetir(); 
+                             
+            IzinListele();   
         }
 
         // 2. COMBOBOX'A PERSONELLERİ DOLDURMA
@@ -93,7 +90,6 @@ namespace InsanKaynaklariYonetimSistemi
                 return;
             }
 
-            // DİKKAT: İzinId (@p1) sorgudan tamamen çıkartıldı. SQL kendi numarasını kendi verecek.
             SqlCommand komut = new SqlCommand("INSERT INTO izin (PersonelId, BaslangicTarihi, BitisTarihi, GunSayisi) VALUES (@p2, @p3, @p4, @p5)", bgl.Baglanti());
 
             komut.Parameters.AddWithValue("@p2", cmbPersonel.SelectedValue);

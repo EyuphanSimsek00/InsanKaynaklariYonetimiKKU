@@ -18,14 +18,14 @@ namespace InsanKaynaklariYonetimSistemi
             InitializeComponent();
             ThemeManager.TemaUygula(this);
         }
+
         // Merkezi veritabanı bağlantı sınıfı
         SqlBaglanti bgl = new SqlBaglanti();
 
 
-            // metod üzerinden listelemeyi çağırıyoruz
+        // metod üzerinden listelemeyi çağırıyoruz
         private void PersonelListele()
         {
-            // Verileri Kullanabilmek için SqlDataAdapter ve DataTable kullanıyoruz
             DataTable dt = new DataTable();
             SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM personel", bgl.Baglanti());
             da.Fill(dt);
@@ -33,31 +33,23 @@ namespace InsanKaynaklariYonetimSistemi
         }
         private void AcikFormlariSenkronizeEt()
         {
-            // Programda o an açık olan tüm pencereleri tek tek tarıyoruz
             foreach (Form form in Application.OpenForms)
             {
-                // Eğer o an taradığımız form "FrmIzin" ise:
                 if (form is FrmIzin frmIzin)
                 {
-                    // İzin formunun içine Adım 1'de yazdığımız o public metodu uzaktan tetikliyoruz
                     frmIzin.EkraniTazele();
                 }
 
-                // --- İleride diğer formlar için de aynı mantığı buraya ekleyebilirsiniz ---
-                // if (form is FrmMuhasebe frmMuhasebe)
-                // {
-                //     frmMuhasebe.EkraniTazele();
-                // }
             }
         }
         private void FrmPersonel_Load(object sender, EventArgs e)
         {
-            PersonelListele(); // verileri çağıracağımız metodu kullanıyoruz.
+            PersonelListele(); // verileri çağıracağımız metod
         }
 
         private bool VerilerGecerliMi()
         {
-            // 1. BOŞLUK KONTROLÜ (Test 1 Çözümü)
+            // 1. BOŞLUK KONTROLÜ 
             if (string.IsNullOrWhiteSpace(txtAd.Text) || string.IsNullOrWhiteSpace(txtSoyad.Text) || string.IsNullOrWhiteSpace(txtTcNo.Text))
             {
                 MessageBox.Show("Lütfen Ad, Soyad ve TC Kimlik alanlarını boş bırakmayınız!", "Eksik Veri", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -71,7 +63,7 @@ namespace InsanKaynaklariYonetimSistemi
                 return false;
             }
 
-            // 3. MÜKERRER TC KONTROLÜ (Test 3 Çözümü)
+            // 3. MÜKERRER TC KONTROLÜ 
             SqlCommand komut = new SqlCommand("SELECT COUNT(*) FROM personel WHERE TcNo = @p1", bgl.Baglanti());
             komut.Parameters.AddWithValue("@p1", txtTcNo.Text);
             int kisiSayisi = (int)komut.ExecuteScalar();
@@ -90,7 +82,7 @@ namespace InsanKaynaklariYonetimSistemi
                     return false;
                 }
             }
-            // Her şey yolundaysa onay ver
+           
             return true;
         }
         private void AraclariTemizle()
@@ -100,8 +92,8 @@ namespace InsanKaynaklariYonetimSistemi
             txtSoyad.Clear();
             txtTcNo.Clear();
             txtEposta.Clear();
-            txtTelefon.Clear(); // MaskedTextBox için de çalışır
-            dtpDogumTarihi.Value = new DateTime(2000, 1, 1); // Güvenli bir varsayılan tarih
+            txtTelefon.Clear(); 
+            dtpDogumTarihi.Value = new DateTime(2000, 1, 1); 
         }
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -120,15 +112,13 @@ namespace InsanKaynaklariYonetimSistemi
 
         private void btnEkle_Click(object sender, EventArgs e)
         {
-            // GÜVENLİK KAPISI: Eğer veriler geçerli değilse, Ekleme işlemini iptal et (return)
+         
             if (VerilerGecerliMi() == false)
             {
                 return;
             }
-            // PersonelId'yi de manuel girdiğimizi varsayarak parametreleri ile gönderiyoruz.
             SqlCommand komut = new SqlCommand("INSERT INTO personel (Ad, Soyad, TcNo, DogumTarihi, Eposta, Telefon) VALUES (@p2, @p3, @p4, @p5, @p6, @p7)", bgl.Baglanti());
 
-            //komut.Parameters.AddWithValue("@p1", txtPersonelId.Text);
             komut.Parameters.AddWithValue("@p2", txtAd.Text);
             komut.Parameters.AddWithValue("@p3", txtSoyad.Text);
             komut.Parameters.AddWithValue("@p4", txtTcNo.Text);
@@ -140,7 +130,7 @@ namespace InsanKaynaklariYonetimSistemi
             bgl.Baglanti().Close();  // Bağlantıyı kapat
 
             MessageBox.Show("Yeni personel başarıyla sisteme eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            PersonelListele(); // Tabloyu yeniler (Sizde ismi farklı olabilir)
+            PersonelListele(); // Tabloyu yeniler 
             AraclariTemizle(); // Kutuları boşaltır
             AcikFormlariSenkronizeEt();     // Formları dinamik olarak günceller.
            
@@ -151,7 +141,7 @@ namespace InsanKaynaklariYonetimSistemi
             if (string.IsNullOrWhiteSpace(txtPersonelId.Text))
             {
                 MessageBox.Show("Lütfen işlem yapmak istediğiniz personeli aşağıdaki listeden seçiniz!", "Seçim Yapılmadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return; // İşlemi anında durdur
+                return; 
             }
 
             SqlCommand komut = new SqlCommand("UPDATE personel SET Ad=@p2, Soyad=@p3, TcNo=@p4, DogumTarihi=@p5, Eposta=@p6, Telefon=@p7 WHERE PersonelId=@p1", bgl.Baglanti());
@@ -168,7 +158,7 @@ namespace InsanKaynaklariYonetimSistemi
             bgl.Baglanti().Close();
 
             MessageBox.Show("Personel bilgileri başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            PersonelListele(); // Tabloyu yeniler (Sizde ismi farklı olabilir)
+            PersonelListele(); // Tabloyu yeniler 
             AraclariTemizle(); // Kutuları boşaltır
             AcikFormlariSenkronizeEt();     // Formları dinamik olarak günceller.
 
@@ -182,7 +172,6 @@ namespace InsanKaynaklariYonetimSistemi
                 return; // İşlemi anında durdur
             }
 
-            // Silme işleminde sadece kimlik numarasını (PersonelId) bilmemiz yeterlidir
             SqlCommand komut = new SqlCommand("DELETE FROM personel WHERE PersonelId=@p1", bgl.Baglanti());
             komut.Parameters.AddWithValue("@p1", txtPersonelId.Text);
 
@@ -190,7 +179,7 @@ namespace InsanKaynaklariYonetimSistemi
             bgl.Baglanti().Close();
 
             MessageBox.Show("Personel kaydı sistemden silindi.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            PersonelListele(); // Tabloyu yeniler (Sizde ismi farklı olabilir)
+            PersonelListele(); // Tabloyu yeniler 
             AraclariTemizle(); // Kutuları boşaltır
             AcikFormlariSenkronizeEt();     // Formları dinamik olarak günceller.
 
@@ -203,17 +192,17 @@ namespace InsanKaynaklariYonetimSistemi
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            // 1. Çift tıklanan satırdaki PersonelId'yi alıyoruz (Sıfırıncı sütun olduğunu varsayıyorum)
+            // 1. Çift tıklanan satırdaki PersonelId'yi alıyoruz 
             int secilen = dataGridView1.SelectedCells[0].RowIndex;
             string secilenId = dataGridView1.Rows[secilen].Cells[0].Value.ToString();
 
-            // 2. Özlük formundan yeni bir nesne (kopya) üretiyoruz
+            // 2. Özlük formundan yeni bir nesne  üretiyoruz
             FrmOzluk frm = new FrmOzluk();
 
-            // 3. Özlük formundaki o "public" değişkene, yakaladığımız ID'yi gönderiyoruz
+            // 3. Özlük formundaki "public" değişkene, yakaladığımız ID'yi gönderiyoruz
             frm.gelenPersonelId = secilenId;
 
-            // 4. Ve Özlük formunu ekranda gösteriyoruz (ShowDialog ile açarsak, işimiz bitene kadar arkadaki forma tıklanmaz, çok daha profesyoneldir)
+            // 4. Ve Özlük formunu ekranda gösteriyoruz 
             frm.ShowDialog();
         }
 

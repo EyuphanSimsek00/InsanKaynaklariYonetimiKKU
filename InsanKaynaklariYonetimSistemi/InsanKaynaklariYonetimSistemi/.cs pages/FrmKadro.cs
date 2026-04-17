@@ -25,7 +25,6 @@ namespace InsanKaynaklariYonetimSistemi
         private void KadroListele()
         {
             DataTable dt = new DataTable();
-            // Tamamen sizin sütun isimlerinize göre SQL Sorgusu
             SqlDataAdapter da = new SqlDataAdapter("SELECT KadroId, BirimAd, UnvanAd FROM kadro", bgl.Baglanti());
             da.Fill(dt);
             dataGridView1.DataSource = dt;
@@ -49,7 +48,6 @@ namespace InsanKaynaklariYonetimSistemi
                 return;
             }
 
-            // TEST 1 ve 2 ÇÖZÜMÜ: KadroId sorgudan çıkarıldı, SQL otomatik verecek.
             SqlCommand komut = new SqlCommand("INSERT INTO kadro (BirimAd, UnvanAd) VALUES (@p2, @p3)", bgl.Baglanti());
             komut.Parameters.AddWithValue("@p2", txtBirimAd.Text);
             komut.Parameters.AddWithValue("@p3", txtUnvanAd.Text);
@@ -58,7 +56,7 @@ namespace InsanKaynaklariYonetimSistemi
             bgl.Baglanti().Close();
 
             MessageBox.Show("Yeni kadro başarıyla eklendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            KadroListele(); // Tabloyu yenileme metodunuzun adını yazın
+            KadroListele(); 
 
             // Kutuları temizle
             txtBirimAd.Clear();
@@ -94,20 +92,17 @@ namespace InsanKaynaklariYonetimSistemi
             }
             catch (System.Data.SqlClient.SqlException ex)
             {
-                // SQL Hata Kodu 547 = Foreign Key (İlişkili Veri) İhlali demektir
                 if (ex.Number == 547)
                 {
                     MessageBox.Show("Bu kadroyu silemezsiniz! Çünkü bu departmana bağlı çalışan personeller bulunmaktadır. Önce personellerin kadrosunu değiştirmeli veya silmelisiniz.", "İşlem Reddedildi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {
-                    // Beklenmeyen başka bir SQL hatası varsa onu göster
                     MessageBox.Show("Veritabanı işlemi sırasında bir hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             finally
             {
-                // Bağlantı açık kaldıysa güvenli şekilde kapat
                 if (bgl.Baglanti().State == System.Data.ConnectionState.Open)
                 {
                     bgl.Baglanti().Close();

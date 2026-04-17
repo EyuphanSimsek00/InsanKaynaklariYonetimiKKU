@@ -65,15 +65,13 @@ namespace InsanKaynaklariYonetimSistemi
                 // ComboBox'ı otomatik olarak o kişiye ayarla
                 cmbPersonel.SelectedValue = gelenPersonelId;
 
-                // Arama kutusuna (daha önce yaptıysanız) kişinin adını yazarak aşağıdaki tabloyu sadece ona filtrele
+                // Arama kutusuna  kişinin adını yazarak aşağıdaki tabloyu sadece ona filtrele
                 if (txtArama != null) txtArama.Text = cmbPersonel.Text;
             }
         }
 
         private void btnEkle_Click(object sender, EventArgs e)
         {
-            // EĞER ÇIKIŞ TARİHİ CHECKBOX'I İŞARETLİYSE ZAMAN KONTROLÜ YAP
-            // (Sizdeki CheckBox'ın adı neyse onu yazın, ben chkCikisTarihi varsaydım)
             if (dtpBitis.Checked == true)
             {
                 if (dtpBitis.Value.Date < dtpBaslama.Value.Date)
@@ -87,7 +85,6 @@ namespace InsanKaynaklariYonetimSistemi
             komut.Parameters.AddWithValue("@p2", cmbKadro.SelectedValue);
             komut.Parameters.AddWithValue("@p3", dtpBaslama.Value);
 
-            // Eğer Bitiş tarihi kutusu işaretliyse tarihi gönder, işaretli değilse (Hala çalışıyorsa) NULL gönder.
             if (dtpBitis.Checked)
                 komut.Parameters.AddWithValue("@p4", dtpBitis.Value);
             else
@@ -143,8 +140,7 @@ namespace InsanKaynaklariYonetimSistemi
 
         private void btnGuncelle_Click(object sender, EventArgs e)
         {
-            // EĞER ÇIKIŞ TARİHİ CHECKBOX'I İŞARETLİYSE ZAMAN KONTROLÜ YAP
-            // (Sizdeki CheckBox'ın adı neyse onu yazın, ben chkCikisTarihi varsaydım)
+  
             if (dtpBitis.Checked == true)
             {
                 if (dtpBitis.Value.Date < dtpBaslama.Value.Date)
@@ -193,7 +189,6 @@ namespace InsanKaynaklariYonetimSistemi
             }
 
             DataTable dt = new DataTable();
-            // DİKKAT: WHERE kısmında Ad ve Soyadı birleştirip arıyoruz!
             SqlCommand komut = new SqlCommand(@"
             SELECT o.OzlukId, (p.Ad + ' ' + p.Soyad) AS Personel, (k.BirimAd + ' - ' + k.UnvanAd) AS Kadro, o.BaslamaTarihi, o.BitisTarihi 
             FROM ozluk o

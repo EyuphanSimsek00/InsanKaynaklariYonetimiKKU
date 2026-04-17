@@ -25,15 +25,13 @@ namespace InsanKaynaklariYonetimSistemi
             // Ana formun içindeki açık olan tüm alt formları  tarıyoruz
             foreach (Form acikForm in this.MdiChildren)
             {
-                // Eğer tıklanan form zaten açıksa...
                 if (acikForm.GetType() == frmChild.GetType())
                 {
-                    acikForm.Activate(); // Sadece onu en öne getir/odakla
+                    acikForm.Activate(); // Sadece onu en öne getir
                     return;
                 }
             }
 
-            // Eğer döngüden çıkabildiyse demek ki form açık değil, yeni bir tane oluşturup gösteriyoruz
             frmChild.MdiParent = this;
             frmChild.Show();
         }

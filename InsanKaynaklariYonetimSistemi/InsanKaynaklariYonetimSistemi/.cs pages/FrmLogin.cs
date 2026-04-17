@@ -23,15 +23,15 @@ namespace InsanKaynaklariYonetimSistemi
         {
             SqlBaglanti bgl = new SqlBaglanti();
 
-            // 1. Parametreli SQL Sorgusu (Güvenlik Önlemi)
+            // 1. Parametreli SQL Sorgusu 
             SqlCommand komut = new SqlCommand("SELECT * FROM Kullanicilar WHERE KullaniciAdi=@p1 AND Sifre=@p2", bgl.Baglanti());
             komut.Parameters.AddWithValue("@p1", txtKullaniciAdi.Text);
             komut.Parameters.AddWithValue("@p2", txtSifre.Text);
 
-            // 2. Veri Okuyucu (SqlDataReader)
+            // 2. Veri Okuyucu 
             SqlDataReader dr = komut.ExecuteReader();
 
-            if (dr.Read()) // 
+            if (dr.Read()) 
             {
                 // Giriş Başarılı: FrmAnaSayfa'yı aç, bu formu gizle
                 FrmAnaSayfa frm = new FrmAnaSayfa();
