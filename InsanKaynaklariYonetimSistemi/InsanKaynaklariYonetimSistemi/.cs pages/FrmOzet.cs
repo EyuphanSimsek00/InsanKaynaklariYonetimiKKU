@@ -62,5 +62,10 @@ namespace InsanKaynaklariYonetimSistemi.cs_pages
             panel3.BackColor = Color.Tomato;
             DashboardVerileriniGetir();
         }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            DashboardVerileriniGetir();
+        }
     }
 }

@@ -121,7 +121,7 @@
             // 
             // btnSil
             // 
-            this.btnSil.Location = new System.Drawing.Point(904, 303);
+            this.btnSil.Location = new System.Drawing.Point(900, 303);
             this.btnSil.Margin = new System.Windows.Forms.Padding(4);
             this.btnSil.Name = "btnSil";
             this.btnSil.Size = new System.Drawing.Size(100, 28);
@@ -132,7 +132,7 @@
             // 
             // btnGuncelle
             // 
-            this.btnGuncelle.Location = new System.Drawing.Point(1012, 303);
+            this.btnGuncelle.Location = new System.Drawing.Point(1008, 303);
             this.btnGuncelle.Margin = new System.Windows.Forms.Padding(4);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.Size = new System.Drawing.Size(100, 28);

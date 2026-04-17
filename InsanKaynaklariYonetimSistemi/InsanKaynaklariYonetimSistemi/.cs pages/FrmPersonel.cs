@@ -21,6 +21,7 @@ namespace InsanKaynaklariYonetimSistemi
         // Merkezi veritabanı bağlantı sınıfı
         SqlBaglanti bgl = new SqlBaglanti();
 
+
             // metod üzerinden listelemeyi çağırıyoruz
         private void PersonelListele()
         {
@@ -142,6 +143,7 @@ namespace InsanKaynaklariYonetimSistemi
             PersonelListele(); // Tabloyu yeniler (Sizde ismi farklı olabilir)
             AraclariTemizle(); // Kutuları boşaltır
             AcikFormlariSenkronizeEt();     // Formları dinamik olarak günceller.
+           
         }
 
         private void btnGuncelle_Click(object sender, EventArgs e)
