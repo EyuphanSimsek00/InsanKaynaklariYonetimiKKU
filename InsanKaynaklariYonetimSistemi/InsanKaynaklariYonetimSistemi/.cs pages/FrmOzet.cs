@@ -17,49 +17,72 @@ namespace InsanKaynaklariYonetimSistemi.cs_pages
         {
             InitializeComponent();
         }
-        private void DashboardVerileriniGetir()
+        public void DashboardVerileriniGetir()
         {
             SqlBaglanti bgl = new SqlBaglanti();
+            SqlConnection baglanti = bgl.Baglanti(); // Tek bir bağlantı nesnesi üzerinden ilerliyoruz
 
-            // Veritabanı bağlantı sınıfınızı(bgl) kullanarak bağlantıyı açın
-            bgl.Baglanti();
+            try
+            {
+                // --- 1. KART: TOPLAM PERSONEL (Sisteme kayıtlı herkes) ---
+                SqlCommand komut1 = new SqlCommand("SELECT COUNT(*) FROM personel", baglanti);
+                lblToplamPersonel.Text = komut1.ExecuteScalar().ToString();
 
-            // --- 1. KUTU: TOPLAM PERSONEL SAYISI ---
-            SqlCommand komut1 = new SqlCommand("SELECT COUNT(*) FROM personel", bgl.Baglanti());
-            lblToplamPersonel.Text = komut1.ExecuteScalar().ToString();
+                // --- 2. KART: AKTİF ÇALIŞAN (İşten ayrılmamış, BitisTarihi NULL olanlar) ---
+                SqlCommand komut2 = new SqlCommand("SELECT COUNT(*) FROM ozluk WHERE BitisTarihi IS NULL", baglanti);
+                lblAktifCalisan.Text = komut2.ExecuteScalar().ToString();
 
-            // --- 2. KUTU: TOPLAM ÖZLÜK/İZİN KAYDI SAYISI ---
-            SqlCommand komut2 = new SqlCommand("SELECT COUNT(*) FROM ozluk", bgl.Baglanti());
-            lblToplamOzluk.Text = komut2.ExecuteScalar().ToString();
+                // --- 3. KART: BUGÜN İZİNLİ OLANLAR (Bugünün tarihi izin aralığına düşenler) ---
+                SqlCommand komut3 = new SqlCommand("SELECT COUNT(*) FROM izin WHERE CAST(GETDATE() AS DATE) BETWEEN BaslangicTarihi AND BitisTarihi", baglanti);
+                lblIzinliSayisi.Text = komut3.ExecuteScalar().ToString();
 
-            // --- 3. KUTU: BU AYKİ MAAŞ GİDERİ (MUHASEBE MODÜLÜ) ---
-            // Eğer bu ay kimseye maaş girilmediyse null döner, program çökmesin diye kontrol ediyoruz
-            SqlCommand komut3 = new SqlCommand("SELECT SUM(NetMaas) FROM muhasebe WHERE DonemAy = MONTH(GETDATE()) AND DonemYil = YEAR(GETDATE())", bgl.Baglanti());
-            object toplamMaas = komut3.ExecuteScalar();
-            lblAylikGider.Text = (toplamMaas != DBNull.Value) ? Convert.ToDecimal(toplamMaas).ToString("C2") : "0,00 ₺";
+                // --- 4. KART: BU AYKİ MAAŞ GİDERİ (Geçerli ay ve yıl) ---
+                SqlCommand komut4 = new SqlCommand("SELECT SUM(NetMaas) FROM muhasebe WHERE DonemAy = MONTH(GETDATE()) AND DonemYil = YEAR(GETDATE())", baglanti);
+                object toplamMaas = komut4.ExecuteScalar();
+                lblAylikGider.Text = (toplamMaas != DBNull.Value) ? Convert.ToDecimal(toplamMaas).ToString("C2") : "0,00 ₺";
 
-            // --- GRAFİK: SİSTEM VERİ YÜKÜ DAĞILIMI (PASTA GRAFİK) ---
-            // Departman sütunu olmadığı için, sisteme ne kadar veri girildiğini (Personel/Vardiya/Muhasebe oranını) görselleştiriyoruz.
+                // --- GRAFİK: DEPARTMANLARA (KADROLARA) GÖRE PERSONEL DAĞILIMI ---
+                // INNER JOIN kullanarak aktif personellerin hangi birimlerde çalıştığını grupluyoruz.
+                SqlCommand komutGrafik = new SqlCommand(@"
+            SELECT k.BirimAd, COUNT(o.PersonelId) AS KisiSayisi 
+            FROM kadro k 
+            INNER JOIN ozluk o ON k.KadroId = o.KadroId 
+            WHERE o.BitisTarihi IS NULL 
+            GROUP BY k.BirimAd", baglanti);
 
-            SqlCommand komutVardiya = new SqlCommand("SELECT COUNT(*) FROM vardiya", bgl.Baglanti());
-            int vardiyaSayisi = (int)komutVardiya.ExecuteScalar();
+                SqlDataReader dr = komutGrafik.ExecuteReader();
 
-            SqlCommand komutMuhasebe = new SqlCommand("SELECT COUNT(*) FROM muhasebe", bgl.Baglanti());
-            int muhasebeSayisi = (int)komutMuhasebe.ExecuteScalar();
+                chart1.Series[0].Points.Clear(); // Önceki grafiği temizle
+                chart1.Series[0].ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut; // Modern Halka (Doughnut) Grafik tipi
 
-            chart1.Series[0].Points.Clear(); // Önceki grafiği temizle
-            chart1.Series[0].Points.AddXY("Personeller", int.Parse(lblToplamPersonel.Text));
-            chart1.Series[0].Points.AddXY("Özlük Dosyaları", int.Parse(lblToplamOzluk.Text));
-            chart1.Series[0].Points.AddXY("Vardiya Kayıtları", vardiyaSayisi);
-            chart1.Series[0].Points.AddXY("Maaş Bordroları", muhasebeSayisi);
-
-            bgl.Baglanti().Close();
+                while (dr.Read())
+                {
+                    // Grafiğe X ekseni olarak Departman adını, Y ekseni olarak Kişi Sayısını ekliyoruz
+                    chart1.Series[0].Points.AddXY(dr["BirimAd"].ToString(), dr["KisiSayisi"].ToString());
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Dashboard verileri çekilirken bir hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                baglanti.Close(); // İşlem bitince bağlantıyı mutlaka kapatıyoruz
+            }
         }
         private void FrmOzet_Load(object sender, EventArgs e)
         {
-            panel1.BackColor = Color.SteelBlue;
-            panel2.BackColor = Color.SeaGreen;
-            panel3.BackColor = Color.Tomato;
+            // Daha modern ve kurumsal renk kodları (Flat UI Palette)
+            panel1.BackColor = Color.FromArgb(52, 152, 219);  // Modern Mavi
+            panel2.BackColor = Color.FromArgb(46, 204, 113);  // Zümrüt Yeşili
+            panel3.BackColor = Color.FromArgb(241, 196, 15);  // Gün Işığı Sarısı
+            panel4.BackColor = Color.FromArgb(231, 76, 60);   // Alizarin Kırmızısı
+
+            chart1.Titles.Clear();
+            chart1.Titles.Add("Birimlere Göre Personel Dağılımı");
+            chart1.Titles[0].Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+
             DashboardVerileriniGetir();
         }
 
