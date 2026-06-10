@@ -6,7 +6,7 @@ namespace InsanKaynaklariYonetimSistemi
     {
         public SqlConnection Baglanti()
         {
-            SqlConnection baglan = new SqlConnection(@"Data Source=.\SQLEXPRESS;Initial Catalog=İnsanKaynaklarıYönetimi;Integrated Security=True");
+            SqlConnection baglan = new SqlConnection(@"Data Source=.;Initial Catalog=İnsanKaynaklarıYönetimi;Integrated Security=True");
             baglan.Open();
             return baglan;
         }
