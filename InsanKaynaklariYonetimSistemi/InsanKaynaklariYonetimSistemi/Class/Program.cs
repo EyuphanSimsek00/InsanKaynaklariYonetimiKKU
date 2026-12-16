@@ -25,7 +25,7 @@ namespace InsanKaynaklariYonetimSistemi
                 kullaniciSayisi = (int)new SqlCommand("SELECT COUNT(*) FROM Kullanicilar", bgl.Baglanti()).ExecuteScalar();
                 bgl.Baglanti().Close();
             }
-            catch (SqlException ex)
+            catch (Exception ex) when (ex is SqlException || ex is System.Configuration.ConfigurationErrorsException || ex is ArgumentException || ex is InvalidOperationException)
             {
                 // En sık sebep sunucu adının bu bilgisayarda farklı olması; ham hata yerine nereye bakılacağını söylüyorum
                 MessageBox.Show(

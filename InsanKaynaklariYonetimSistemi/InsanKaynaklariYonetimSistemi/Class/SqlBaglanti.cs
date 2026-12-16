@@ -16,7 +16,12 @@ namespace InsanKaynaklariYonetimSistemi
             if (_baglanti == null)
             {
                 // Sunucu adı her bilgisayarda farklı olabildiği için bağlantı bilgisi kodda değil App.config'te
-                string baglantiCumlesi = ConfigurationManager.ConnectionStrings["IKYonetimi"].ConnectionString;
+                var ayar = ConfigurationManager.ConnectionStrings["IKYonetimi"];
+                if (ayar == null)
+                {
+                    throw new ConfigurationErrorsException("App.config içinde IKYonetimi bağlantı bilgisi bulunamadı.");
+                }
+                string baglantiCumlesi = ayar.ConnectionString;
                 _baglanti = new SqlConnection(baglantiCumlesi);
             }
 

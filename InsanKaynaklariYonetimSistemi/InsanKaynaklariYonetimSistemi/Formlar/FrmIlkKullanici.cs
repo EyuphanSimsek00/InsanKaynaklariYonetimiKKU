@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
@@ -47,6 +47,7 @@ namespace InsanKaynaklariYonetimSistemi
             AlanEkle("Parola", txtParola, 150);
             AlanEkle("Parola (tekrar)", txtParolaTekrar, 200);
             txtParola.UseSystemPasswordChar = true;
+            txtKullaniciAdi.MaxLength = 50; // Veritabanındaki sütun VARCHAR(50)
             txtParolaTekrar.UseSystemPasswordChar = true;
 
             btnOlustur.Text = "Hesabı Oluştur";
@@ -99,11 +100,16 @@ namespace InsanKaynaklariYonetimSistemi
                 komut.Parameters.AddWithValue("@ad", ad);
                 komut.Parameters.AddWithValue("@hash", Parola.Olustur(txtParola.Text));
 
-                if (komut.ExecuteNonQuery() == 0)
+                // IF NOT EXISTS ekleme yapmazsa SQL Server satır sayısı döndürmüyor (-1); 1 değilse eklenmemiştir
+                if (komut.ExecuteNonQuery() != 1)
                 {
                     Uyar("Sistemde zaten bir kullanıcı var. Giriş ekranından devam edin.");
                 }
                 DialogResult = DialogResult.OK;
+            }
+            catch (SqlException ex)
+            {
+                Uyar("Hesap oluşturulamadı: " + ex.Message);
             }
             finally
             {

@@ -26,7 +26,17 @@ namespace InsanKaynaklariYonetimSistemi
             // Parola veritabanında özet olarak duruyor; önce kullanıcının kaydını alıp girilen parolayla karşılaştırıyorum
             SqlCommand komut = new SqlCommand("SELECT SifreHash FROM Kullanicilar WHERE KullaniciAdi=@p1", bgl.Baglanti());
             komut.Parameters.AddWithValue("@p1", txtKullaniciAdi.Text);
-            string kayit = komut.ExecuteScalar() as string;
+            string kayit;
+            try
+            {
+                kayit = komut.ExecuteScalar() as string;
+            }
+            catch (SqlException ex)
+            {
+                // Eski betikle kurulmuş veritabanında SifreHash sütunu yok; çökmek yerine ne yapılacağını söylüyorum
+                MessageBox.Show("Giriş kontrol edilemedi. Veritabanı eski betikle kurulmuş olabilir; veritabani/kurulum.sql ile yeniden kurun.\n\n" + ex.Message, "Veritabanı Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             bgl.Baglanti().Close();
 
             // Kullanıcı yoksa da parola yanlışsa da aynı mesaj; hangisinin yanlış olduğu belli olmasın
