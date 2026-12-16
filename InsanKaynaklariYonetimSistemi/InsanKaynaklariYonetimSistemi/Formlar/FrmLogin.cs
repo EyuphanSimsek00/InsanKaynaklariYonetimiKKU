@@ -23,15 +23,14 @@ namespace InsanKaynaklariYonetimSistemi
         {
             SqlBaglanti bgl = new SqlBaglanti();
 
-            // 1. Parametreli SQL Sorgusu 
-            SqlCommand komut = new SqlCommand("SELECT * FROM Kullanicilar WHERE KullaniciAdi=@p1 AND Sifre=@p2", bgl.Baglanti());
+            // Parola veritabanında özet olarak duruyor; önce kullanıcının kaydını alıp girilen parolayla karşılaştırıyorum
+            SqlCommand komut = new SqlCommand("SELECT SifreHash FROM Kullanicilar WHERE KullaniciAdi=@p1", bgl.Baglanti());
             komut.Parameters.AddWithValue("@p1", txtKullaniciAdi.Text);
-            komut.Parameters.AddWithValue("@p2", txtSifre.Text);
+            string kayit = komut.ExecuteScalar() as string;
+            bgl.Baglanti().Close();
 
-            // 2. Veri Okuyucu 
-            SqlDataReader dr = komut.ExecuteReader();
-
-            if (dr.Read()) 
+            // Kullanıcı yoksa da parola yanlışsa da aynı mesaj; hangisinin yanlış olduğu belli olmasın
+            if (Parola.Dogrula(txtSifre.Text, kayit))
             {
                 // Giriş Başarılı: FrmAnaSayfa'yı aç, bu formu gizle
                 FrmAnaSayfa frm = new FrmAnaSayfa();
@@ -43,9 +42,6 @@ namespace InsanKaynaklariYonetimSistemi
                 // Giriş Başarısız: Kullanıcıyı uyar
                 MessageBox.Show("Hatalı Kullanıcı Adı veya Şifre!", "Güvenlik Uyarısı", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            // 3. Açılan sql bağlantısı kapatılır
-            bgl.Baglanti().Close();
         }
 
         private void FrmLogin_Load(object sender, EventArgs e)

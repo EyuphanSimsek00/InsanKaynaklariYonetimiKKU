@@ -105,7 +105,11 @@
     <Compile Include="Formlar\FrmVardiya.Designer.cs">
       <DependentUpon>FrmVardiya.cs</DependentUpon>
     </Compile>
+    <Compile Include="Class\Parola.cs" />
     <Compile Include="Class\Program.cs" />
+    <Compile Include="Formlar\FrmIlkKullanici.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Class\SqlBaglanti.cs" />
     <Compile Include="Class\ThemeManager.cs" />
