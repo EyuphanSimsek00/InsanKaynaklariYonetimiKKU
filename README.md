@@ -30,6 +30,9 @@ Personel, kadro, özlük, izin, vardiya ve maaş kayıtlarını tek yerden yöne
 </p>
 <p align="center">
   <img src="docs/ekranlar/ozluk.png" width="420" alt="Özlük işlemleri">
+  <img src="docs/ekranlar/muhasebe.png" width="420" alt="Muhasebe işlemleri">
+</p>
+<p align="center">
   <img src="docs/ekranlar/giris.png" width="200" alt="Giriş ekranı">
   <img src="docs/ekranlar/ilk-kurulum.png" width="200" alt="İlk açılışta yönetici hesabı oluşturma">
 </p>
