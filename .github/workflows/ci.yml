@@ -1,0 +1,24 @@
+name: Derleme
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+# Derleme yalnızca kodu okuyor; depoya yazma yetkisine gerek yok
+permissions:
+  contents: read
+
+jobs:
+  derleme:
+    # .NET Framework 4.7.2 ve Windows Forms yalnızca Windows'ta derlenir.
+    # Projede test yok; en azından her gönderimde derlendiğinden emin oluyorum.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: microsoft/setup-msbuild@v3
+
+      # NuGet paketleri packages.config ile tanımlı; RestorePackagesConfig bunları da geri yükletiyor
+      - name: Derleme
+        run: msbuild InsanKaynaklariYonetimSistemi/InsanKaynaklariYonetimSistemi.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Release
