@@ -1,4 +1,4 @@
--- İnsan Kaynakları Yönetim Sistemi: veritabanı kurulumu
+﻿-- İnsan Kaynakları Yönetim Sistemi: veritabanı kurulumu
 --
 -- Veritabanını Türkçe harmanlamayla oluşturur, tabloları kurar ve uydurma örnek veriyle doldurur.
 -- Örnekteki kişiler, TC numaraları (0 ile başlar, geçerli olamaz), e-postalar ve telefonlar gerçek değildir.

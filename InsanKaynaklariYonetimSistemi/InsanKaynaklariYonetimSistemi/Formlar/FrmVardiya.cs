@@ -71,6 +71,9 @@ namespace InsanKaynaklariYonetimSistemi
         {
             PersonelGetir();
             VardiyaListele();
+            // Listede enum adı (Gündüz_Vardiyası) görünüyordu; seçilen değer enum kalsın, yalnızca yazısı düzelsin
+            cmbVardiyaTipi.FormattingEnabled = true;
+            cmbVardiyaTipi.Format += (s, args) => args.Value = args.Value?.ToString().Replace("_", " ");
             cmbVardiyaTipi.DataSource = Enum.GetValues(typeof(VardiyaTipi));
         }
 
