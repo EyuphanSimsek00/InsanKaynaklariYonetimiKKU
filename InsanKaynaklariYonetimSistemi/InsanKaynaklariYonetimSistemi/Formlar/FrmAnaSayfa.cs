@@ -68,7 +68,7 @@ namespace InsanKaynaklariYonetimSistemi
         private void FrmAnaSayfa_Load(object sender, EventArgs e)
         {
             FrmOzet frmDash = new FrmOzet();
-            frmDash.MdiParent = this; // "Senin anan benim" diyoruz :)
+            frmDash.MdiParent = this; // Özet ekranı ayrı pencere olarak değil, ana pencerenin içinde açılsın
             frmDash.Show();
 
         }
