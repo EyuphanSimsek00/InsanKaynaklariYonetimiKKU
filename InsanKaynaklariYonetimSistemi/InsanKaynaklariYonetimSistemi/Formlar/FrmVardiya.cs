@@ -59,17 +59,6 @@ namespace InsanKaynaklariYonetimSistemi
                 txtToplamSaat.Text = Math.Round(fark.TotalHours, 2).ToString();
             }
         }
-        private void txtPersonelAra_TextChanged(object sender, EventArgs e)
-        {
-
-
-            DataTable tablo = new DataTable();
-            SqlDataAdapter da = new SqlDataAdapter("SELECT VardiyaId, (Ad + ' ' + Soyad) as Personel, BaslangicTarihiSaat, BitisTarihiSaat, ToplamSaat, Aciklama FROM vardiya INNER JOIN personel ON vardiya.PersonelId = personel.PersonelId WHERE Ad LIKE @p1 OR Soyad LIKE @p1", bgl.Baglanti());
-            da.SelectCommand.Parameters.AddWithValue("@p1", "%" + txtPersonelAra.Text + "%");
-            da.Fill(tablo);
-            dataGridView1.DataSource = tablo;
-            bgl.Baglanti().Close();
-        }
         public enum VardiyaTipi
         {
             Gündüz_Vardiyası,
