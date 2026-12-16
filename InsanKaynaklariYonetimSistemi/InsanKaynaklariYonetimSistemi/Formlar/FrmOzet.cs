@@ -16,6 +16,19 @@ namespace InsanKaynaklariYonetimSistemi.cs_pages
         public FrmOzet()
         {
             InitializeComponent();
+            Resize += (s, e) => GrafigiSigdir();
+        }
+
+        // Grafik sabit yükseklikteyken küçük ekranlarda formun altından taşıyordu.
+        // Kartların altında kalan alanı dolduracak şekilde yüksekliğini her boyut değişiminde yeniden ayarlıyorum.
+        private void GrafigiSigdir()
+        {
+            const int altBosluk = 20;
+            int yukseklik = ClientSize.Height - chart1.Top - altBosluk;
+            if (yukseklik > 200)
+            {
+                chart1.Height = yukseklik;
+            }
         }
         public void DashboardVerileriniGetir()
         {
@@ -73,6 +86,8 @@ namespace InsanKaynaklariYonetimSistemi.cs_pages
         }
         private void FrmOzet_Load(object sender, EventArgs e)
         {
+            GrafigiSigdir();
+
             // Daha modern ve kurumsal renk kodları (Flat UI Palette)
             panel1.BackColor = Color.FromArgb(52, 152, 219);  // Modern Mavi
             panel2.BackColor = Color.FromArgb(46, 204, 113);  // Zümrüt Yeşili
