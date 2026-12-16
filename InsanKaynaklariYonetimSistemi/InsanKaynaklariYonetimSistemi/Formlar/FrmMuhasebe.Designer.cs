@@ -301,7 +301,7 @@
             this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FrmMuhasebe";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmMuhasebe";
+            this.Text = "Muhasebe İşlemleri";
             this.Load += new System.EventHandler(this.FrmMuhasebe_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);

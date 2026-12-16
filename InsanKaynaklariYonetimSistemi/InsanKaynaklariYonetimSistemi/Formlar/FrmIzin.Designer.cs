@@ -211,7 +211,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FrmIzin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmIzin";
+            this.Text = "İzin İşlemleri";
             this.Load += new System.EventHandler(this.FrmIzin_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);

@@ -158,7 +158,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(112, 16);
             this.label2.TabIndex = 11;
-            this.label2.Text = "Başalangıç Tarihi";
+            this.label2.Text = "Başlangıç Tarihi";
             // 
             // label3
             // 
@@ -233,7 +233,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FrmOzluk";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmOzluk";
+            this.Text = "Özlük İşlemleri";
             this.Load += new System.EventHandler(this.FrmOzluk_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);

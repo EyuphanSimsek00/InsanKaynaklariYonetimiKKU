@@ -69,7 +69,7 @@
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             this.chart1.Series.Add(series1);
-            this.chart1.Size = new System.Drawing.Size(513, 530);
+            this.chart1.Size = new System.Drawing.Size(513, 460);
             this.chart1.TabIndex = 6;
             this.chart1.Text = "chart1";
             title1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
@@ -236,7 +236,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FrmOzet";
-            this.Text = "FrmOzet";
+            this.Text = "Özet";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmOzet_Load);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();

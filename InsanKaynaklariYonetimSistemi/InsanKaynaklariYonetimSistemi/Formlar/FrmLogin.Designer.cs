@@ -77,10 +77,10 @@
             // 
             // btnGiris
             // 
-            this.btnGiris.Location = new System.Drawing.Point(61, 126);
+            this.btnGiris.Location = new System.Drawing.Point(59, 126);
             this.btnGiris.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnGiris.Name = "btnGiris";
-            this.btnGiris.Size = new System.Drawing.Size(75, 23);
+            this.btnGiris.Size = new System.Drawing.Size(100, 30);
             this.btnGiris.TabIndex = 3;
             this.btnGiris.Text = "Giriş Yap";
             this.btnGiris.UseVisualStyleBackColor = true;
@@ -100,7 +100,7 @@
             this.groupBox1.Size = new System.Drawing.Size(219, 181);
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "UserGirişi";
+            this.groupBox1.Text = "Kullanıcı Girişi";
             // 
             // pictureBox1
             // 

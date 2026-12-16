@@ -163,7 +163,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FrmKadro";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmKadro";
+            this.Text = "Kadro İşlemleri";
             this.Load += new System.EventHandler(this.FrmKadro_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
