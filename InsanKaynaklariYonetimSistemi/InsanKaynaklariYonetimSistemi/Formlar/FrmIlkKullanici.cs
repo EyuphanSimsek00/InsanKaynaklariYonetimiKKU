@@ -113,7 +113,7 @@ namespace InsanKaynaklariYonetimSistemi
             }
             finally
             {
-                bgl.Baglanti().Close();
+                bgl.Kapat();
             }
         }
 

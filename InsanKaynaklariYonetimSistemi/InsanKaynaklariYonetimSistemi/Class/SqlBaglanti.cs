@@ -31,5 +31,15 @@ namespace InsanKaynaklariYonetimSistemi
             }
             return _baglanti;
         }
+
+        // Hata yakalandıktan sonra kullanılıyor: Baglanti().Close() sunucuya ulaşılamıyorsa bağlantıyı yeniden
+        // açmaya çalışıp ikinci bir hata fırlatırdı. Bu metot hiçbir şey açmadan yalnızca kapatıyor.
+        public void Kapat()
+        {
+            if (_baglanti != null)
+            {
+                _baglanti.Close();
+            }
+        }
     }
 }

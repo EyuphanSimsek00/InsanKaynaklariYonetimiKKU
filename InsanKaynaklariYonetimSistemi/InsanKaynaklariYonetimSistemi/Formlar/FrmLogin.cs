@@ -24,11 +24,11 @@ namespace InsanKaynaklariYonetimSistemi
             SqlBaglanti bgl = new SqlBaglanti();
 
             // Parola veritabanında özet olarak duruyor; önce kullanıcının kaydını alıp girilen parolayla karşılaştırıyorum
-            SqlCommand komut = new SqlCommand("SELECT SifreHash FROM Kullanicilar WHERE KullaniciAdi=@p1", bgl.Baglanti());
-            komut.Parameters.AddWithValue("@p1", txtKullaniciAdi.Text);
             string kayit;
             try
             {
+                SqlCommand komut = new SqlCommand("SELECT SifreHash FROM Kullanicilar WHERE KullaniciAdi=@p1", bgl.Baglanti());
+                komut.Parameters.AddWithValue("@p1", txtKullaniciAdi.Text);
                 kayit = komut.ExecuteScalar() as string;
             }
             catch (SqlException ex)
@@ -37,7 +37,10 @@ namespace InsanKaynaklariYonetimSistemi
                 MessageBox.Show("Giriş kontrol edilemedi. Veritabanı eski betikle kurulmuş olabilir; veritabani/kurulum.sql ile yeniden kurun.\n\n" + ex.Message, "Veritabanı Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            bgl.Baglanti().Close();
+            finally
+            {
+                bgl.Kapat();
+            }
 
             // Kullanıcı yoksa da parola yanlışsa da aynı mesaj; hangisinin yanlış olduğu belli olmasın
             if (Parola.Dogrula(txtSifre.Text, kayit))
