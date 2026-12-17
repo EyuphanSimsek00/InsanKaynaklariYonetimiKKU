@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.SqlClient, Version=4.6.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Data.SqlClient.4.9.1\lib\net462\System.Data.SqlClient.dll</HintPath>
@@ -50,89 +51,93 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include=".cs pages\FrmAnaSayfa.cs">
+    <Compile Include="Formlar\FrmAnaSayfa.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmAnaSayfa.Designer.cs">
+    <Compile Include="Formlar\FrmAnaSayfa.Designer.cs">
       <DependentUpon>FrmAnaSayfa.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmIzin.cs">
+    <Compile Include="Formlar\FrmIzin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmIzin.Designer.cs">
+    <Compile Include="Formlar\FrmIzin.Designer.cs">
       <DependentUpon>FrmIzin.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmKadro.cs">
+    <Compile Include="Formlar\FrmKadro.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmKadro.Designer.cs">
+    <Compile Include="Formlar\FrmKadro.Designer.cs">
       <DependentUpon>FrmKadro.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmLogin.cs">
+    <Compile Include="Formlar\FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmLogin.Designer.cs">
+    <Compile Include="Formlar\FrmLogin.Designer.cs">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmMuhasebe.cs">
+    <Compile Include="Formlar\FrmMuhasebe.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmMuhasebe.Designer.cs">
+    <Compile Include="Formlar\FrmMuhasebe.Designer.cs">
       <DependentUpon>FrmMuhasebe.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmOzet.cs">
+    <Compile Include="Formlar\FrmOzet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmOzet.Designer.cs">
+    <Compile Include="Formlar\FrmOzet.Designer.cs">
       <DependentUpon>FrmOzet.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmOzluk.cs">
+    <Compile Include="Formlar\FrmOzluk.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmOzluk.Designer.cs">
+    <Compile Include="Formlar\FrmOzluk.Designer.cs">
       <DependentUpon>FrmOzluk.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmPersonel.cs">
+    <Compile Include="Formlar\FrmPersonel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmPersonel.Designer.cs">
+    <Compile Include="Formlar\FrmPersonel.Designer.cs">
       <DependentUpon>FrmPersonel.cs</DependentUpon>
     </Compile>
-    <Compile Include=".cs pages\FrmVardiya.cs">
+    <Compile Include="Formlar\FrmVardiya.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include=".cs pages\FrmVardiya.Designer.cs">
+    <Compile Include="Formlar\FrmVardiya.Designer.cs">
       <DependentUpon>FrmVardiya.cs</DependentUpon>
     </Compile>
+    <Compile Include="Class\Parola.cs" />
     <Compile Include="Class\Program.cs" />
+    <Compile Include="Formlar\FrmIlkKullanici.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Class\SqlBaglanti.cs" />
     <Compile Include="Class\ThemeManager.cs" />
-    <EmbeddedResource Include=".cs pages\FrmAnaSayfa.resx">
+    <EmbeddedResource Include="Formlar\FrmAnaSayfa.resx">
       <DependentUpon>FrmAnaSayfa.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmIzin.resx">
+    <EmbeddedResource Include="Formlar\FrmIzin.resx">
       <DependentUpon>FrmIzin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmKadro.resx">
+    <EmbeddedResource Include="Formlar\FrmKadro.resx">
       <DependentUpon>FrmKadro.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmLogin.resx">
+    <EmbeddedResource Include="Formlar\FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmMuhasebe.resx">
+    <EmbeddedResource Include="Formlar\FrmMuhasebe.resx">
       <DependentUpon>FrmMuhasebe.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmOzet.resx">
+    <EmbeddedResource Include="Formlar\FrmOzet.resx">
       <DependentUpon>FrmOzet.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmOzluk.resx">
+    <EmbeddedResource Include="Formlar\FrmOzluk.resx">
       <DependentUpon>FrmOzluk.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmPersonel.resx">
+    <EmbeddedResource Include="Formlar\FrmPersonel.resx">
       <DependentUpon>FrmPersonel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".cs pages\FrmVardiya.resx">
+    <EmbeddedResource Include="Formlar\FrmVardiya.resx">
       <DependentUpon>FrmVardiya.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
